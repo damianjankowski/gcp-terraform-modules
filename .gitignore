@@ -1,0 +1,30 @@
+# Terraform
+**/.terraform/
+**/.terraform.tfstate.lock.info
+**/terraform.tfstate
+**/terraform.tfstate.backup
+**/terraform.tfstate.*.backup
+**/crash.log
+**/crash.*.log
+
+# Local override files
+**/*.tfvars
+!**/*.tfvars.example
+**/backend.tf
+!**/backend.tf.example
+**/override.tf
+**/override.tf.json
+**/*_override.tf
+**/*_override.tf.json
+
+# CLI configuration files
+.terraformrc
+terraform.rc
+
+# macOS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Reusable modules: only the root module lock file is used
+.terraform.lock.hcl
