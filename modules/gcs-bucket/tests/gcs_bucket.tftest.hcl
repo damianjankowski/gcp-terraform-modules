@@ -47,9 +47,19 @@ run "keeps_n_noncurrent_versions" {
   }
 
   assert {
-    condition     = one([for c in google_storage_bucket.this.lifecycle_rule[0].condition : c.num_newer_versions]) == 10
-    error_message = "Lifecycle rule must keep 10 noncurrent versions."
+    condition     = one([for c in google_storage_bucket.this.lifecycle_rule[0].condition : c.num_newer_versions]) == 11
+    error_message = "Lifecycle rule must keep 10 noncurrent versions (num_newer_versions counts the live version)."
   }
+}
+
+run "rejects_null_project_id" {
+  command = plan
+
+  variables {
+    project_id = null
+  }
+
+  expect_failures = [var.project_id]
 }
 
 run "uses_cmek_when_set" {

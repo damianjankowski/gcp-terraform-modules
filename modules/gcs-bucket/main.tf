@@ -18,7 +18,8 @@ resource "google_storage_bucket" "this" {
     for_each = var.noncurrent_versions_to_keep == null ? [] : [var.noncurrent_versions_to_keep]
     content {
       condition {
-        num_newer_versions = lifecycle_rule.value
+        # GCS counts the live version as a newer version, so +1 keeps N noncurrent ones.
+        num_newer_versions = lifecycle_rule.value + 1
         with_state         = "ARCHIVED"
       }
       action {
