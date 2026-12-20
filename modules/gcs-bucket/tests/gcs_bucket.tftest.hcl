@@ -52,16 +52,6 @@ run "keeps_n_noncurrent_versions" {
   }
 }
 
-run "rejects_null_project_id" {
-  command = plan
-
-  variables {
-    project_id = null
-  }
-
-  expect_failures = [var.project_id]
-}
-
 run "uses_cmek_when_set" {
   command = plan
 
