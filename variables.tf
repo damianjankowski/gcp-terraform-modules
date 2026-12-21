@@ -16,6 +16,7 @@ variable "name" {
 variable "project_id" {
   description = "GCP project ID that will own the bucket."
   type        = string
+  nullable    = false
 }
 
 variable "location" {
@@ -44,7 +45,7 @@ variable "versioning_enabled" {
 }
 
 variable "noncurrent_versions_to_keep" {
-  description = "How many noncurrent versions of each object to keep; older ones are deleted. Null keeps all versions."
+  description = "How many noncurrent versions of each object to keep; older ones are deleted. Null keeps all versions. When an object has no live version (it was deleted), one extra noncurrent version is kept."
   type        = number
   default     = null
 
